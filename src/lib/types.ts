@@ -17,7 +17,6 @@ export type {
   ReviewPhoto,
   ReviewsMeta,
   Inline,
-  MetricIcon,
   Product,
   Provenance,
   Rating,
@@ -27,7 +26,6 @@ export type {
   ReviewSummaryData,
   RichBlock,
   SectionHeading,
-  TrustMetric,
   VideoTestimonial,
 } from "@content/types";
 

@@ -10,17 +10,17 @@ import type { SeoContent } from "./types";
  */
 export const seo: SeoContent = {
   titleTemplate: `%s — ${company.siteName}`,
-  defaultTitle: "Zilkee Reviews — Independent Trust Centre",
+  defaultTitle: "Zilkee Reviews — Trust Center",
   description:
-    "Customer reviews, video testimonials and published policies for Zilkee data recovery products. Every rating is shown, including the low ones.",
+    "Customer reviews, video testimonials and support information for Zilkee data recovery products.",
   keywordsCategory: "technology",
 
   pages: {
     home: {
       path: "/",
-      title: "Zilkee Reviews — Independent Trust Centre",
+      title: "Zilkee Reviews — Trust Center",
       description:
-        "Customer reviews, video testimonials and published policies for Zilkee data recovery products. Every rating is shown, including the low ones.",
+        "Customer reviews, video testimonials and support information for Zilkee data recovery products.",
       ogType: "website",
     },
     reviews: {
@@ -28,14 +28,14 @@ export const seo: SeoContent = {
       title: "All Zilkee reviews",
       /** `{total}` substituted from the review summary. */
       description:
-        "Search and filter all {total} reviews collected for Zilkee products by Judge.me — including every one- and two-star rating.",
+        "Search and filter {total} customer reviews of Zilkee products, collected by Judge.me.",
       ogType: "website",
     },
     videos: {
       path: "/videos",
       title: "Video testimonials",
       description:
-        "Customer video testimonials for Zilkee data recovery products, with transcripts and summaries.",
+        "Customer video testimonials for Zilkee data recovery products.",
       ogType: "website",
     },
     contact: {
@@ -78,12 +78,12 @@ export const seo: SeoContent = {
   },
 
   openGraph: {
-    imageAlt: `${company.siteName} — every Zilkee rating, published in full`,
+    imageAlt: `${company.siteName} — customer reviews of Zilkee products`,
     card: {
-      headline: "Every rating, published in full.",
-      /** `{oneStar}` substituted. */
+      headline: "What Zilkee customers say.",
+      /** `{total}` substituted. */
       description:
-        "Customer reviews, video testimonials and published policies — including the {oneStar} one-star reviews.",
+        "{total} customer reviews, video testimonials and support information for Zilkee data recovery products.",
       /** `{total}` substituted. */
       averageLabel: "average of {total} reviews",
       positiveLabel: "rated 4 stars or higher",

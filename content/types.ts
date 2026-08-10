@@ -73,7 +73,8 @@ export type Rating = 1 | 2 | 3 | 4 | 5;
 /* ------------------------------------------------------------------ */
 
 export interface PostalAddress {
-  locality: string;
+  /** `null` where no city is published. */
+  locality: string | null;
   region: string;
   country: string;
   /** Street address, once confirmed. */
@@ -92,7 +93,6 @@ export interface CompanyContent {
 
   supportEmail: string;
   supportHours: string;
-  /** `null` where no number is published. Never invent one. */
   supportPhone: string | null;
 
   location: string;
@@ -248,12 +248,10 @@ export interface RatingDistribution {
 /**
  * Metadata about the imported archive. The aggregate figures are NOT
  * here: they are computed from the review array itself so a hardcoded
- * number can never drift from the data it claims to summarise.
+ * number can never drift from the data it claims to summarize.
  */
 export interface ReviewsMeta {
   platform: ReviewPlatform;
-  /** ISO date the archive was imported from the review platform. */
-  importedOn: string;
   orderVerificationEnabled: boolean;
   provenance: Provenance;
 }
@@ -264,10 +262,9 @@ export interface ReviewSummaryData {
   total: number;
   distribution: RatingDistribution;
   platform: ReviewPlatform;
-  importedOn: string;
   provenance: Provenance;
   orderVerificationEnabled: boolean;
-  /** How many records actually carry an order-matched flag. */
+  /** How many records carry an order-matched flag. */
   verifiedCount: number;
 }
 
@@ -304,37 +301,6 @@ export interface VideoTestimonial {
   date?: string;
   relatedReviewIds?: string[];
   provenance: Provenance;
-}
-
-/* ------------------------------------------------------------------ */
-/* Metrics                                                             */
-/* ------------------------------------------------------------------ */
-
-export type MetricIcon =
-  | "star"
-  | "shield"
-  | "wrench"
-  | "mail"
-  | "building"
-  | "lock";
-
-export interface TrustMetric {
-  id: string;
-  label: string;
-  /**
-   * The headline figure. `null` renders as an explicit "not yet
-   * published" rather than dropping the card — a reader learning the
-   * warranty period is unpublished is better served than one who never
-   * sees the question raised.
-   *
-   * Supports `{average}`, `{total}`, `{positiveShare}` tokens so the
-   * three real figures stay tied to the review data.
-   */
-  value: string | null;
-  detail: string;
-  icon: MetricIcon;
-  provenance: Provenance;
-  note?: string;
 }
 
 /* ------------------------------------------------------------------ */

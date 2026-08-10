@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 
-import { Container } from "@/components/layout/container";
 import { JsonLd } from "@/components/json-ld";
 import { PageHeader } from "@/components/layout/page-header";
 import { Reveal } from "@/components/motion/reveal";
@@ -27,7 +26,7 @@ import {
   reviewListSchema,
   webPageSchema,
 } from "@/lib/schema";
-import { formatCount, formatDate } from "@/lib/utils";
+import { formatCount } from "@/lib/utils";
 
 const tokens = {
   total: formatCount(reviewSummary.total),
@@ -86,11 +85,11 @@ export default function ReviewsPage() {
             </dd>
           </div>
           <div>
-            <dt className="text-sm text-muted">{reviewsPage.stats.asOfLabel}</dt>
+            <dt className="text-sm text-muted">
+              {reviewsPage.stats.totalLabel}
+            </dt>
             <dd className="mt-1.5 font-display text-2xl font-bold text-ink">
-              <time dateTime={reviewSummary.importedOn}>
-                {formatDate(reviewSummary.importedOn)}
-              </time>
+              {formatCount(reviewSummary.total)}
             </dd>
           </div>
         </dl>
@@ -107,9 +106,6 @@ export default function ReviewsPage() {
         </Reveal>
       </Section>
 
-      <Container className="pb-20">
-        <p className="measure text-sm text-muted">{reviewsPage.schemaNote}</p>
-      </Container>
 
       <JsonLd graph={graph} />
     </>

@@ -23,11 +23,6 @@ export const provenanceCopy: Record<
   },
 };
 
-/** Metric cards. */
-export const metricCardCopy = {
-  noValue: "Not yet published",
-} as const;
-
 /** The 404 page. */
 export const notFound = {
   code: "404",

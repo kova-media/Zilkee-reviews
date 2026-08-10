@@ -57,16 +57,11 @@ export const contact = {
       },
     },
 
-    /**
-     * Shown after hand-off. The form has no server behind it, and saying
-     * so is better than quietly dropping someone's message.
-     */
+    /** Shown after the mailto hand-off. */
     success: {
       heading: "Your email client should have opened",
-      bodyBefore:
-        "Nothing has been sent from this page — this form has no server behind it, and saying so is better than quietly dropping your message. Your details were placed into a draft addressed to ",
-      bodyAfter:
-        ". If nothing opened, write to that address directly.",
+      bodyBefore: "Your details were placed into a draft addressed to ",
+      bodyAfter: ". If nothing opened, write to that address directly.",
       back: "Back to the form",
     },
   },
@@ -77,16 +72,14 @@ export const contact = {
     responseTime: {
       label: "Response time",
       value: company.supportHours,
-      note: "That is the stated target, not a measured average.",
     },
     phone: {
       label: "Phone",
-      value: "No phone line is published. Support is by email only.",
+      value: company.supportPhone ?? "",
     },
     location: {
       label: "Location",
       value: company.location,
-      note: "Full registered entity name and street address are not yet published here.",
     },
     aside: {
       heading: "If your drive clicks or grinds",

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { ArrowLeft, FileText } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { JsonLd } from "@/components/json-ld";
@@ -12,7 +12,7 @@ import { VideoPlayer } from "@/components/videos/video-player";
 
 import { seo } from "@content/seo";
 import { breadcrumbs } from "@content/ui";
-import { videoCardCopy, videoDetailCopy } from "@content/videos";
+import { videoDetailCopy } from "@content/videos";
 import { getVideoBySlug, videos } from "@/lib/videos";
 import { interpolate } from "@/lib/interpolate";
 import { dynamicPageMetadata } from "@/lib/seo";
@@ -87,11 +87,6 @@ export default async function VideoDetailPage({ params }: PageProps) {
       >
         <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
           <span className="text-sm text-muted">{video.role}</span>
-          <span className="text-sm text-muted">
-            {interpolate(videoCardCopy.publishedOnLabel, {
-              places: video.publishedOn.join(" and "),
-            })}
-          </span>
         </div>
       </PageHeader>
 
@@ -100,18 +95,6 @@ export default async function VideoDetailPage({ params }: PageProps) {
           <VideoPlayer video={video} />
         </Reveal>
 
-        {/* Stated plainly rather than left as an empty section: no
-            transcript exists for any of these recordings yet. */}
-        <Reveal className="mt-12">
-          <h2 className="text-h3">{videoDetailCopy.transcriptHeading}</h2>
-          <p className="measure mt-4 flex items-start gap-2.5 text-body">
-            <FileText
-              aria-hidden="true"
-              className="mt-1 size-4 shrink-0 text-muted"
-            />
-            <span>{videoCardCopy.noTranscript}</span>
-          </p>
-        </Reveal>
 
         <div className="mt-14 border-t border-line pt-8">
           <Button asChild variant="secondary">

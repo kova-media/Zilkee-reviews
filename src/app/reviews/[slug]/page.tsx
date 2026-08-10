@@ -149,11 +149,6 @@ export default async function ReviewDetailPage({ params }: PageProps) {
             </Badge>
           </div>
 
-          <p className="mt-4 text-sm text-muted">
-            {review.verifiedPurchase
-              ? reviewDetailCopy.verifiedNote
-              : reviewDetailCopy.unverifiedNote}
-          </p>
         </Reveal>
 
         {review.photos?.length ? (

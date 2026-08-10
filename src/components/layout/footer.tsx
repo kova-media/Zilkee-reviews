@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Mail, MapPin } from "lucide-react";
+import { Mail, MapPin, Phone } from "lucide-react";
 
 import { Container } from "./container";
 import { Logo } from "./logo";
@@ -33,6 +33,20 @@ export function Footer() {
                   {company.supportEmail}
                 </a>
               </li>
+              {company.supportPhone ? (
+                <li className="flex items-start gap-2.5">
+                  <Phone
+                    aria-hidden="true"
+                    className="mt-0.5 size-4 shrink-0 text-muted"
+                  />
+                  <a
+                    href={`tel:${company.supportPhone.replace(/[^0-9+]/g, "")}`}
+                    className="text-body underline-offset-4 hover:text-ink hover:underline"
+                  >
+                    {company.supportPhone}
+                  </a>
+                </li>
+              ) : null}
               <li className="flex items-start gap-2.5">
                 <MapPin
                   aria-hidden="true"

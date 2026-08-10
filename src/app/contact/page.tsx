@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Clock, Mail, MapPin, PhoneOff } from "lucide-react";
+import { Clock, Mail, MapPin, Phone } from "lucide-react";
 
 import { ContactForm } from "@/components/contact-form";
 import { JsonLd } from "@/components/json-ld";
@@ -96,14 +96,11 @@ export default function ContactPage() {
                     <dd className="mt-1 text-body">
                       {details.responseTime.value}
                     </dd>
-                    <dd className="mt-1 text-sm text-muted">
-                      {details.responseTime.note}
-                    </dd>
                   </div>
                 </div>
 
                 <div className="flex gap-3">
-                  <PhoneOff
+                  <Phone
                     aria-hidden="true"
                     className="mt-0.5 size-[1.125rem] shrink-0 text-muted"
                   />
@@ -111,7 +108,14 @@ export default function ContactPage() {
                     <dt className="text-sm font-semibold text-ink">
                       {details.phone.label}
                     </dt>
-                    <dd className="mt-1 text-body">{details.phone.value}</dd>
+                    <dd className="mt-1">
+                      <a
+                        href={`tel:${details.phone.value.replace(/[^0-9+]/g, "")}`}
+                        className="text-body underline underline-offset-4 hover:text-ink"
+                      >
+                        {details.phone.value}
+                      </a>
+                    </dd>
                   </div>
                 </div>
 
@@ -125,9 +129,6 @@ export default function ContactPage() {
                       {details.location.label}
                     </dt>
                     <dd className="mt-1 text-body">{details.location.value}</dd>
-                    <dd className="mt-1 text-sm text-muted">
-                      {details.location.note}
-                    </dd>
                   </div>
                 </div>
               </dl>

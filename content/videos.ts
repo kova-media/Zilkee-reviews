@@ -3,27 +3,13 @@ import type { VideoTestimonial } from "./types";
 /**
  * Customer video testimonials.
  *
- * All five are real recordings already published by Zilkee and served
- * from Zilkee's own Shopify CDN. Names are exactly as Zilkee publishes
- * them beside each video on zilkee.com; the storefront labels every one
- * "Zilkee Customer" and supplies no title, date or product, so none is
- * invented here.
+ * Recordings published by Zilkee and served from Zilkee's CDN. Names are
+ * as Zilkee publishes them beside each video; the storefront supplies no
+ * title, date or product for these, so those fields are absent.
  *
- * Four appear in the homepage carousel and four on the product page,
- * overlapping on three — Dane Graves appears only on the product page and
- * John Tardiff only on the homepage, which is why the full set is five.
- *
- * The files are streamed from the CDN rather than self-hosted: they run
- * 8–168 MB each, and the player only requests one after the visitor
- * presses play, so no third-party request is made on page load.
- *
- * Not available, and therefore not fabricated:
- *  - transcripts (no speech-to-text tooling is available in this project)
- *  - summaries (nobody has watched them; a summary from a name alone
- *    would be invention)
- *  - poster frames (the storefront ships `poster=""`; no frame exists,
- *    and none can be extracted without ffmpeg)
- *  - recording dates and per-video product attribution
+ * Files run 8-168 MB, so they stream from the CDN rather than being
+ * self-hosted, and the player only requests one after a visitor presses
+ * play.
  */
 
 const CDN = "https://cdn.shopify.com/videos/c/o/v";
@@ -97,10 +83,6 @@ export const videoCardCopy = {
   playLabel: "Play the video testimonial from {author}",
   playerLabel: "Video testimonial from {author}",
   unsupported: "Your browser cannot play this video.",
-  /** Stated once per video rather than implied by an empty section. */
-  noTranscript:
-    "No transcript yet. These testimonials have not been transcribed, and no summary has been written from a customer’s name alone.",
-  publishedOnLabel: "Published on Zilkee’s {places}",
 } as const;
 
 export const videoGalleryCopy = {
@@ -111,7 +93,6 @@ export const videoGalleryCopy = {
 
 export const videoDetailCopy = {
   eyebrow: "Video testimonial",
-  transcriptHeading: "Transcript",
   backToGallery: "All testimonials",
   relatedHeading: "Related written reviews",
 } as const;

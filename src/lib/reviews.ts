@@ -41,7 +41,6 @@ function buildSummary(source: Review[]): ReviewSummaryData {
     total: count,
     distribution,
     platform: reviewsMeta.platform,
-    importedOn: reviewsMeta.importedOn,
     provenance: reviewsMeta.provenance,
     orderVerificationEnabled: reviewsMeta.orderVerificationEnabled,
     verifiedCount,

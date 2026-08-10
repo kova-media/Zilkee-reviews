@@ -36,7 +36,6 @@ export function organizationSchema(): Json {
     email: company.supportEmail,
     address: {
       "@type": "PostalAddress",
-      addressLocality: company.address.locality,
       addressRegion: company.address.region,
       addressCountry: company.address.country,
     },
@@ -45,7 +44,7 @@ export function organizationSchema(): Json {
         "@type": "ContactPoint",
         contactType: "customer support",
         email: company.supportEmail,
-        // Deliberately no telephone: none is published anywhere.
+        telephone: company.supportPhone ?? undefined,
         availableLanguage: ["English"],
       },
     ],

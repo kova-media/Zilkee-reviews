@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 
 import { JsonLd } from "@/components/json-ld";
 import { PageHeader } from "@/components/layout/page-header";
-import { ProvenanceNote } from "@/components/provenance";
 import { Reveal } from "@/components/motion/reveal";
 import { Section } from "@/components/layout/section";
 import { VideoGallery } from "@/components/videos/video-gallery";
@@ -10,8 +9,7 @@ import { VideoGallery } from "@/components/videos/video-gallery";
 import { videosPage } from "@content/pages";
 import { seo } from "@content/seo";
 import { breadcrumbs } from "@content/ui";
-import { featuredVideos, videos } from "@/lib/videos";
-import { interpolate } from "@/lib/interpolate";
+import { videos } from "@/lib/videos";
 import { pageMetadata } from "@/lib/seo";
 import {
   breadcrumbSchema,
@@ -45,17 +43,10 @@ export default function VideosPage() {
           { label: breadcrumbs.home, href: "/" },
           { label: videosPage.intro.breadcrumbLabel },
         ]}
-        lede={interpolate(videosPage.intro.lede ?? "", {
-          count: featuredVideos.length,
-        })}
+        lede={videosPage.intro.lede}
       />
 
       <Section>
-        <Reveal className="mx-auto mb-10 max-w-2xl">
-          <ProvenanceNote>
-            {interpolate(videosPage.notice, { count: videos.length })}
-          </ProvenanceNote>
-        </Reveal>
 
         <Reveal>
           <h2 className="sr-only">{videosPage.galleryHeading}</h2>

@@ -11,7 +11,7 @@ import { company } from "@content/company";
 import { hero } from "@content/hero";
 import { positiveShare, reviewSummary } from "@/lib/reviews";
 import { interpolate } from "@/lib/interpolate";
-import { formatCount, formatDate } from "@/lib/utils";
+import { formatCount } from "@/lib/utils";
 
 /**
  * Homepage hero. Layout and motion only — every string comes from
@@ -21,7 +21,6 @@ export function Hero() {
   const tokens = {
     average: reviewSummary.average.toFixed(2),
     total: formatCount(reviewSummary.total),
-    oneStar: formatCount(reviewSummary.distribution[1]),
     positiveShare,
     platform: company.reviewPlatform.name,
   };
@@ -95,11 +94,7 @@ export function Hero() {
             </div>
 
             <p className="mt-3 text-xs text-faint">
-              {interpolate(hero.stats.source.before, tokens)}
-              <time dateTime={reviewSummary.importedOn}>
-                {formatDate(reviewSummary.importedOn)}
-              </time>
-              {hero.stats.source.after}
+              {interpolate(hero.stats.source, tokens)}
             </p>
           </Reveal>
 

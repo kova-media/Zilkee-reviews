@@ -7,8 +7,6 @@ import { FaqSection } from "@/components/faq-section";
 import { Gallery } from "@/components/gallery";
 import { Hero } from "@/components/home/hero";
 import { JsonLd } from "@/components/json-ld";
-import { MetricCard } from "@/components/metric-card";
-import { ProvenanceNote } from "@/components/provenance";
 import { Reveal, RevealGroup, RevealItem } from "@/components/motion/reveal";
 import { ReviewArchive } from "@/components/reviews/review-archive";
 import { ReviewCard } from "@/components/reviews/review-card";
@@ -22,7 +20,6 @@ import { galleryCopy } from "@content/gallery";
 import { homepage } from "@content/homepage";
 import { seo } from "@content/seo";
 import { videos } from "@content/videos";
-import { trustMetrics } from "@/lib/metrics";
 import {
   featuredReviews,
   homepageReviews,
@@ -33,7 +30,6 @@ import {
   homepageGalleryPhotos,
 } from "@/lib/gallery";
 import { featuredVideos } from "@/lib/videos";
-import { interpolate } from "@/lib/interpolate";
 import { pageMetadata } from "@/lib/seo";
 import {
   aggregateRatingSchema,
@@ -98,15 +94,7 @@ export default function HomePage() {
 
       {/* 4 — Video testimonials */}
       <Section tone="panel" id="videos" divided>
-        <SectionHeader
-          {...sections.videos}
-          lede={interpolate(sections.videos.lede ?? "", {
-            count: featuredVideos.length,
-          })}
-        />
-        <Reveal className="mx-auto mt-8 max-w-2xl">
-          <ProvenanceNote>{homepage.videoNotice}</ProvenanceNote>
-        </Reveal>
+        <SectionHeader {...sections.videos} />
         <RevealGroup className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
           {featuredVideos.map((video) => (
             <RevealItem key={video.id} className="h-full">
@@ -124,19 +112,8 @@ export default function HomePage() {
         </Reveal>
       </Section>
 
-      {/* 5 — Trust metrics */}
-      <Section id="metrics">
-        <SectionHeader {...sections.metrics} />
-        <RevealGroup className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {trustMetrics.map((metric) => (
-            <RevealItem key={metric.id} className="h-full">
-              <MetricCard metric={metric} />
-            </RevealItem>
-          ))}
-        </RevealGroup>
-      </Section>
 
-      {/* 6 — Customer photo gallery */}
+      {/* 5 — Customer photo gallery */}
       <Section tone="panel" id="gallery" divided>
         <SectionHeader
           {...sections.gallery}
@@ -157,7 +134,7 @@ export default function HomePage() {
         </Reveal>
       </Section>
 
-      {/* 7 — Latest reviews */}
+      {/* 6 — Review archive */}
       <Section id="latest">
         <SectionHeader {...sections.latestReviews} />
         <Reveal className="mt-12">
@@ -168,7 +145,7 @@ export default function HomePage() {
         </Reveal>
       </Section>
 
-      {/* 8 — FAQ */}
+      {/* 7 — FAQ */}
       <Section tone="panel" id="faq" width="narrow" divided>
         <SectionHeader {...sections.faq} />
         <Reveal className="mt-12">
@@ -176,7 +153,7 @@ export default function HomePage() {
         </Reveal>
       </Section>
 
-      {/* 9 — Contact CTA */}
+      {/* 8 — Contact CTA */}
       <Section id="contact-cta">
         <div className="rounded-[var(--radius-panel)] border border-line bg-canvas px-6 py-14 text-center shadow-[var(--shadow-card)] sm:px-12">
           <Reveal>
@@ -207,7 +184,16 @@ export default function HomePage() {
               </span>
               <span>{contactCta.hours}</span>
             </p>
-            <p className="mt-2 text-xs text-faint">{contactCta.phoneNote}</p>
+            {contactCta.phone ? (
+              <p className="mt-2 text-sm text-muted">
+                <a
+                  href={`tel:${contactCta.phone.replace(/[^0-9+]/g, "")}`}
+                  className="underline-offset-4 hover:text-ink hover:underline"
+                >
+                  {contactCta.phone}
+                </a>
+              </p>
+            ) : null}
           </Reveal>
         </div>
       </Section>

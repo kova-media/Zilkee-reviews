@@ -2,8 +2,7 @@ import { company } from "./company";
 import type { FooterContent } from "./types";
 
 export const footer: FooterContent = {
-  tagline:
-    "A published record of what Zilkee customers say, what Zilkee guarantees, and where those two things do not yet line up.",
+  tagline: "Customer reviews and support information for Zilkee products.",
 
   columns: [
     {

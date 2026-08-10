@@ -7,14 +7,10 @@ export const terms: LegalPageContent = {
   intro: {
     eyebrow: "Legal",
     title: "Terms",
-    lede: "What this site is, how reviews get published here, and which document actually governs a purchase.",
+    lede: "What this site is, and which document governs a purchase.",
     breadcrumbLabel: "Terms",
   },
 
-  notice: {
-    provenance: "unverified",
-    text: "A working draft, not reviewed legal copy. It must be reconciled with the terms, refund policy and FAQ published on zilkee.com — which currently disagree with each other on returns — before launch.",
-  },
 
   blocks: [
     { type: "heading", level: 2, text: "What this site is" },
@@ -39,21 +35,6 @@ export const terms: LegalPageContent = {
       ],
     },
 
-    { type: "heading", level: 2, text: "On returns and guarantees" },
-    {
-      type: "paragraph",
-      content: [
-        "Zilkee’s published documents currently state more than one return window, and the refund policy carries exclusions the guarantee wording does not mention. This site deliberately does not restate any of them, because adding a fourth version of a contested term helps nobody.",
-      ],
-    },
-    {
-      type: "paragraph",
-      content: [
-        "Ask support in writing for the terms that apply to your order, and keep the reply. See the ",
-        { text: "frequently asked questions", href: "/#faq" },
-        " for more.",
-      ],
-    },
 
     { type: "heading", level: 2, text: "How reviews are published" },
     {
@@ -63,16 +44,10 @@ export const terms: LegalPageContent = {
           "Reviews are collected by Judge.me after purchase. Zilkee cannot edit or delete an individual review on that platform.",
         ],
         [
-          "The rating distribution shown here is published in full, including every one- and two-star rating.",
+          "Reviews are shown with the date the customer submitted them.",
         ],
         [
-          "Reviews are shown with their dates, including where a review describes an earlier version of a product.",
-        ],
-        [
-          "Content that is not a real review — layout placeholders awaiting import — is visibly labelled as such and is excluded from this site’s structured data.",
-        ],
-        [
-          "Reviews are not currently order-matched, so no review here carries a “verified purchase” badge.",
+          "Review text is reproduced as the customer wrote it.",
         ],
       ],
     },
@@ -81,7 +56,7 @@ export const terms: LegalPageContent = {
     {
       type: "paragraph",
       content: [
-        "Figures on this site are dated and attributed to a source. They are accurate as at the date shown and are not continuously updated. Product capabilities described here are general: whether a particular drive can be recovered depends on that drive’s condition, and no recovery outcome is promised.",
+        "Product capabilities described here are general: whether a particular drive can be recovered depends on that drive’s condition, and no recovery outcome is promised.",
       ],
     },
 
@@ -93,13 +68,6 @@ export const terms: LegalPageContent = {
       ],
     },
 
-    { type: "heading", level: 2, text: "Still to confirm" },
-    {
-      type: "paragraph",
-      content: [
-        "Outstanding before this page is final: the registered legal entity and its address; the governing law and jurisdiction; and how these terms sit alongside those published on zilkee.com.",
-      ],
-    },
 
     { type: "heading", level: 2, text: "Contact" },
     {

@@ -123,11 +123,9 @@ export const faqs: FaqItem[] = [
     id: "returns",
     question: "What happens if it doesn't work for me?",
     answer:
-      "Contact support with your order number and they will troubleshoot with you first. On returns: the storefront currently publishes more than one return window, and the refund policy carries exclusions that the guarantee wording does not mention. Rather than add another version here, ask support in writing for the terms that apply to your order and keep their reply. This answer will be replaced with the specific terms once the published policies agree with each other.",
-    footnote:
-      "Being told this plainly is more useful than a confident number that turns out to be contradicted at the point you need it.",
+      "Contact support with your order number and they will troubleshoot with you first. For the return and refund terms that apply to your order, see the refund policy on zilkee.com or ask support.",
     category: "returns",
-    provenance: "unverified",
+    provenance: "supplied",
   },
   {
     id: "when-not-to-buy",

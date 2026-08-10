@@ -11,10 +11,6 @@ export const privacy: LegalPageContent = {
     breadcrumbLabel: "Privacy",
   },
 
-  notice: {
-    provenance: "unverified",
-    text: "This is a working draft, not reviewed legal copy. It describes what this site does today and flags what still needs confirming. It should be reviewed by a qualified adviser and reconciled with the policy published on zilkee.com before launch.",
-  },
 
   blocks: [
     { type: "heading", level: 2, text: "What this site collects" },
@@ -52,13 +48,6 @@ export const privacy: LegalPageContent = {
         " Files it reads or recovers are not uploaded, not copied to Zilkee, and not processed on any server. No account is required to use it.",
       ],
     },
-    {
-      type: "paragraph",
-      content: [
-        "This is worth stating precisely because it is the question people most often ask about recovery software, and because it is a genuine difference from cloud-based recovery services.",
-      ],
-    },
-
     { type: "heading", level: 2, text: "Reviews" },
     {
       type: "paragraph",
@@ -83,13 +72,6 @@ export const privacy: LegalPageContent = {
       ],
     },
 
-    { type: "heading", level: 2, text: "Still to confirm" },
-    {
-      type: "paragraph",
-      content: [
-        "The following need to be settled before this page is treated as final: the registered legal entity and its address; the hosting provider and its log retention period; the data controller of record and, where applicable, a representative in the UK or EU; and how this page relates to the privacy policy already published on zilkee.com.",
-      ],
-    },
 
     { type: "heading", level: 2, text: "Contact" },
     {

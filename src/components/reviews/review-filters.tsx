@@ -156,9 +156,6 @@ export function ReviewFiltersBar({
                 key={key}
                 active={filters[key]}
                 disabled={disabled}
-                title={
-                  disabled ? reviewFiltersCopy.verifiedDisabledTitle : undefined
-                }
                 onClick={() => onChange({ [key]: !filters[key] })}
               >
                 {toggle.label}

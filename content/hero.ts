@@ -8,7 +8,7 @@ import type { CtaLink, ImageAsset } from "./types";
  * establish what this page is, not to move anyone toward a checkout.
  */
 export const hero = {
-  badge: "Zilkee trust centre",
+  badge: "Zilkee trust center",
 
   /**
    * Rendered as separate lines with a line break between them, which is
@@ -17,9 +17,9 @@ export const hero = {
    */
   headlineLines: ["What Zilkee customers", "actually said."],
 
-  /** `{oneStar}` is substituted from the review summary. */
+  /** `{total}` is substituted from the review summary. */
   subheadline:
-    "Every rating Zilkee has received, published in full — including the {oneStar} one-star reviews. Read them, watch the video testimonials, and check the policies before you decide anything.",
+    "{total} customer reviews, video testimonials from Zilkee customers, and the answers to the questions people ask before ordering.",
 
   primaryCta: { label: "Read reviews", href: "/reviews" } satisfies CtaLink,
   secondaryCta: { label: "Watch videos", href: "/videos" } satisfies CtaLink,
@@ -34,14 +34,8 @@ export const hero = {
     },
     /** `{positiveShare}` substituted. */
     positive: "{positiveShare}% rated 4 stars or higher",
-    /**
-     * Wraps a `<time>` element, so it is split rather than tokenised.
-     * `{platform}` is substituted into `before`.
-     */
-    source: {
-      before: "Collected by {platform}. Figures read on ",
-      after: ".",
-    },
+    /** `{platform}` substituted. */
+    source: "Collected by {platform}",
   },
 
   /**
@@ -49,12 +43,12 @@ export const hero = {
    * self-hosted here so the hero does not depend on an external host and
    * the visitor's browser makes no third-party request.
    *
-   * Selected from Zilkee's published catalogue as the strongest hero
+   * Selected from Zilkee's published catalog as the strongest hero
    * candidate: a three-quarter studio frame in which the wordmark reads
    * the right way up and both the IDE and SATA connectors — the whole
    * point of the product — are visible. It carries no promotional text
    * and is not an AI-generated composite, unlike several other images in
-   * the catalogue.
+   * the catalog.
    *
    * The source is square on a white background, so it is rendered
    * `object-contain` inside the hero's aspect box — the letterboxing is
