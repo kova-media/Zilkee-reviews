@@ -63,35 +63,84 @@ export function distributionPercent(rating: Rating): number {
 }
 
 /**
- * Reviews shown on the homepage.
+ * The nine reviews the homepage opens with.
  *
- * A bounded, recent slice rather than the whole archive: the full set is
- * 1,445 records and shipping all of them to the browser on the landing
- * page would cost far more than the section is worth. The complete
- * archive lives on /reviews.
+ * Curated from the full archive rather than taken off the top of it.
+ * Each is four or five stars, long enough to describe what actually
+ * happened, and reports a completed job; together they cover five
+ * products and five different situations, so the section does not say
+ * the same thing nine times.
+ *
+ * Identified by review id, which Judge.me keeps stable across re-imports
+ * (slugs and ordering are regenerated, ids are not). A review that
+ * disappears upstream simply drops out of the list.
  */
-export const HOMEPAGE_REVIEW_COUNT = 36;
-export const homepageReviews: Review[] = allReviews.slice(
-  0,
-  HOMEPAGE_REVIEW_COUNT,
+const HOMEPAGE_FEATURED_IDS: readonly string[] = [
+  "a4b8491d-5aa5-4940-9b52-ebd2ad4178b0", // 4★ old family DVDs, finally playable
+  "44d604b5-26cc-420b-a681-816f4d6e8cd1", // 5★ VHS tapes out of the attic
+  "e1fee547-df2b-4a41-b45a-49b59bd53436", // 5★ CD/DVD reader rescued a dead laptop
+  "97ba087e-e35b-4156-892e-621c6922b617", // 5★ drive a technician had written off
+  "160f927b-ec84-4f2f-a131-765df1211b49", // 5★ non-technical owner, three old drives
+  "26a5dfb4-98f0-4dec-994a-3f0ebeb782cc", // 5★ recovered after a $1,074 lab quote
+  "f50511e3-f374-4c59-a2ea-c19dc4c08c9a", // 5★ PC-to-PC transfer, with a photo
+  "8820fa9a-53ae-4ad2-a866-f90f4baa8523", // 5★ docking station, day-to-day use
+  "015b8cee-1891-4dff-b6fa-c3ed125e2945", // 5★ father-in-law's crashed PC, with a photo
+];
+
+const reviewsById: ReadonlyMap<string, Review> = new Map(
+  allReviews.map((review) => [review.id, review]),
 );
 
+export const homepageFeaturedReviews: Review[] = HOMEPAGE_FEATURED_IDS.map(
+  (id) => reviewsById.get(id),
+).filter((review): review is Review => review !== undefined);
+
 /**
- * Reviews featured at the top of the homepage.
+ * Reviews shown in the homepage archive section.
  *
- * Chosen mechanically — the most recent reviews that have a title, body
- * long enough to read as a story, and a photograph or a published Zilkee
- * response — rather than hand-picked for flattery. Every rating band is
- * eligible; nothing filters on score.
+ * A bounded slice rather than the whole archive: the full set is 1,445
+ * records and shipping all of them to the browser on the landing page
+ * would cost far more than the section is worth. The complete archive
+ * lives on /reviews, where nothing is curated.
+ *
+ * The archive component sorts by date, so the featured nine only stay on
+ * the first page while they remain the most recent records here. That is
+ * what the `date <` filter below guarantees: everything behind "Load
+ * more" predates the oldest featured review.
  */
-export const featuredReviews: Review[] = allReviews
-  .filter(
+const OLDEST_FEATURED_DATE = homepageFeaturedReviews.reduce(
+  (oldest, review) => (review.date < oldest ? review.date : oldest),
+  "9999-12-31",
+);
+
+export const HOMEPAGE_REVIEW_COUNT = 36;
+export const homepageReviews: Review[] = [
+  ...homepageFeaturedReviews,
+  ...allReviews.filter(
     (review) =>
-      review.title &&
-      review.body.length > 180 &&
-      (review.photos?.length || review.response),
-  )
-  .slice(0, 3);
+      review.rating >= 4 &&
+      review.body.length >= 120 &&
+      review.date < OLDEST_FEATURED_DATE,
+  ),
+].slice(0, HOMEPAGE_REVIEW_COUNT);
+
+/**
+ * The three reviews in the homepage's "What customers say" section.
+ *
+ * The most prominent review slots on the site, so they are curated to the
+ * same standard as `HOMEPAGE_FEATURED_IDS`: five stars, a specific story
+ * with an outcome rather than general praise, and three different
+ * products. Rendered in the order listed.
+ */
+const FEATURED_REVIEW_IDS: readonly string[] = [
+  "5906fd6d-ff15-49c2-9154-e9c265d2602b", // 5★ decades-old drives, none refused — with a photo
+  "54e91a92-4c68-41b6-b558-09e60a850828", // 5★ failed Samsung SSD cloned back to working
+  "b30df70f-0049-442d-8277-ef047aa844f9", // 5★ office drives, backup held, free replacement
+];
+
+export const featuredReviews: Review[] = FEATURED_REVIEW_IDS.map((id) =>
+  reviewsById.get(id),
+).filter((review): review is Review => review !== undefined);
 
 /** Reviews that carry customer photographs, newest first. */
 export const reviewsWithPhotos: Review[] = allReviews.filter(
