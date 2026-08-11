@@ -43,7 +43,6 @@ export const contact = {
 
     submit: "Compose message",
     submitting: "Opening your email client",
-    submitNote: "Opens a prefilled draft in your email client.",
 
     /** Subject and body assembled for the mailto hand-off. */
     mail: {

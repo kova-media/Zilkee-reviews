@@ -5,6 +5,7 @@ import { seo } from "@content/seo";
 import { wordmark } from "@content/navigation";
 import { positiveShare, reviewSummary } from "@/lib/reviews";
 import { interpolate } from "@/lib/interpolate";
+import { formatCount } from "@/lib/utils";
 
 // No edge runtime: this card is identical on every request, so it is
 // generated once at build time rather than rendered on demand.
@@ -31,23 +32,9 @@ export default function OpengraphImage() {
           fontFamily: "sans-serif",
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-          <div
-            style={{
-              width: 44,
-              height: 44,
-              borderRadius: 12,
-              background: "#030712",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              color: "#40ac12",
-              fontSize: 26,
-              fontWeight: 700,
-            }}
-          >
-            Z
-          </div>
+        {/* Wordmark only. The lockup carries no icon anywhere on the
+            site, so the share card carries none either. */}
+        <div style={{ display: "flex", alignItems: "center" }}>
           <div
             style={{
               display: "flex",
@@ -86,7 +73,7 @@ export default function OpengraphImage() {
             }}
           >
             {interpolate(seo.openGraph.card.description, {
-              oneStar: reviewSummary.distribution[1],
+              total: formatCount(reviewSummary.total),
             })}
           </div>
         </div>

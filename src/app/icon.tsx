@@ -1,9 +1,21 @@
 import { ImageResponse } from "next/og";
 
-export const size = { width: 32, height: 32 };
+import {
+  MONOGRAM_INK,
+  MONOGRAM_MUTED,
+  MONOGRAM_R,
+  MONOGRAM_R_X,
+  MONOGRAM_RATIO,
+  MONOGRAM_VIEWBOX,
+  MONOGRAM_Z,
+} from "@/lib/monogram";
+
+export const size = { width: 64, height: 64 };
 export const contentType = "image/png";
 
-/** Favicon: the same mark as the wordmark in the header. */
+/** Favicon: the "ZR" monogram on a white square. */
+const MARK_WIDTH = 50;
+
 export default function Icon() {
   return new ImageResponse(
     (
@@ -14,15 +26,21 @@ export default function Icon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "#030712",
-          borderRadius: 8,
-          color: "#40ac12",
-          fontSize: 22,
-          fontWeight: 700,
-          fontFamily: "sans-serif",
+          background: "#ffffff",
+          borderRadius: 12,
         }}
       >
-        Z
+        <svg
+          width={MARK_WIDTH}
+          height={MARK_WIDTH * MONOGRAM_RATIO}
+          viewBox={MONOGRAM_VIEWBOX}
+          fill="none"
+        >
+          <path d={MONOGRAM_Z} fill={MONOGRAM_INK} />
+          <g transform={`translate(${MONOGRAM_R_X} 0)`}>
+            <path d={MONOGRAM_R} fill={MONOGRAM_MUTED} fillRule="evenodd" />
+          </g>
+        </svg>
       </div>
     ),
     size,

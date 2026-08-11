@@ -36,10 +36,6 @@ export function Hero() {
       <Container className="relative">
         <div className="grid items-center gap-14 pb-16 pt-32 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:gap-20 lg:pb-28 lg:pt-48">
           <Reveal>
-            <p className="mb-6 inline-flex items-center gap-2 rounded-full border border-line bg-canvas/70 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-brand-ink backdrop-blur">
-              {hero.badge}
-            </p>
-
             {/* The break is suppressed below `sm`, so the space after it
                 is what keeps the lines from running together there. */}
             <h1 className="text-display">

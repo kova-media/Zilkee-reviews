@@ -4,6 +4,7 @@ import { Inter, Poppins } from "next/font/google";
 import { Footer } from "@/components/layout/footer";
 import { Navbar } from "@/components/layout/navbar";
 import { JsonLd } from "@/components/json-ld";
+import { ProductCta } from "@/components/product-cta";
 import { company } from "@content/company";
 import { navigation } from "@content/navigation";
 import { seo } from "@content/seo";
@@ -94,6 +95,10 @@ export default function RootLayout({
             page's opening section carries its own clearance so the hero
             can sit underneath it. */}
         <main id="main">{children}</main>
+
+        {/* Rendered here rather than per page, so every route ends with
+            the same way back to the product and none can carry two. */}
+        <ProductCta />
 
         <Footer />
         <JsonLd graph={graph} />

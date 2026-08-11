@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import Image from "next/image";
 import { Play, Video as VideoIcon } from "lucide-react";
 
 import { videoCardCopy } from "@content/videos";
@@ -22,9 +23,10 @@ interface VideoCardProps {
  * here, because these files run 8–168 MB. It also keeps the privacy
  * position true: no request reaches Zilkee's CDN on page load.
  *
- * Zilkee supplies no poster frame for any testimonial (the storefront
- * ships `poster=""`), so the resting state is a branded panel carrying
- * the customer's name rather than an empty black rectangle.
+ * The resting state is a real frame from the recording — Zilkee ships no
+ * poster of its own, so each still is lifted from the video it plays.
+ * The image is a static asset, so showing it costs nothing against the
+ * CDN and the click-to-load position holds.
  */
 export function VideoCard({
   video,
@@ -49,6 +51,8 @@ export function VideoCard({
             autoPlay
             playsInline
             preload="metadata"
+            /* Holds the frame the visitor clicked while the stream opens. */
+            poster={video.poster?.src}
             aria-label={interpolate(videoCardCopy.playerLabel, {
               author: video.author,
             })}
@@ -62,18 +66,29 @@ export function VideoCard({
             onClick={() => setPlaying(true)}
             className="absolute inset-0 flex size-full items-center justify-center bg-gradient-to-br from-ink-canvas via-[#12181f] to-[#0d1218]"
           >
+            {video.poster ? (
+              /* Decorative: the button's accessible name already carries
+                 the customer's name, and the heading below repeats it. */
+              <Image
+                src={video.poster.src}
+                alt=""
+                fill
+                sizes="(min-width: 1280px) 18vw, (min-width: 1024px) 30vw, (min-width: 640px) 45vw, 90vw"
+                className="object-cover transition-transform duration-500 ease-[var(--ease-out-soft)] group-hover:scale-[1.03]"
+              />
+            ) : null}
             <span className="sr-only">
               {interpolate(videoCardCopy.playLabel, { author: video.author })}
             </span>
             <span
               aria-hidden="true"
-              className="flex size-16 items-center justify-center rounded-full bg-white/95 shadow-[var(--shadow-lift)] transition-transform duration-300 ease-[var(--ease-out-soft)] group-hover:scale-105"
+              className="relative flex size-16 items-center justify-center rounded-full bg-white/95 shadow-[var(--shadow-lift)] transition-transform duration-300 ease-[var(--ease-out-soft)] group-hover:scale-105"
             >
               <Play className="ml-0.5 size-6 fill-ink text-ink" />
             </span>
             <span
               aria-hidden="true"
-              className="absolute inset-x-0 bottom-0 flex items-center gap-2 bg-gradient-to-t from-black/70 to-transparent px-4 pb-3 pt-8 text-sm font-medium text-white"
+              className="absolute inset-x-0 bottom-0 flex items-center gap-2 bg-gradient-to-t from-black/80 to-transparent px-4 pb-3 pt-10 text-sm font-medium text-white"
             >
               <VideoIcon className="size-4" />
               {video.author}

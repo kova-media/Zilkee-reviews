@@ -183,7 +183,6 @@ export function ContactForm() {
             copy.submit
           )}
         </Button>
-        <p className="text-sm text-muted">{copy.submitNote}</p>
       </div>
     </form>
   );

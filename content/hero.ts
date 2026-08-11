@@ -8,8 +8,6 @@ import type { CtaLink, ImageAsset } from "./types";
  * establish what this page is, not to move anyone toward a checkout.
  */
 export const hero = {
-  badge: "Zilkee trust center",
-
   /**
    * Rendered as separate lines with a line break between them, which is
    * suppressed below the `sm` breakpoint. Authored as lines rather than

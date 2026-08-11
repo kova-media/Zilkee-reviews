@@ -171,7 +171,9 @@ export function videoSchema(video: VideoTestimonial): Json | null {
         : interpolate(seo.dynamic.videoDescription, { author: video.author }),
     contentUrl: video.src,
     url: absolute(`/videos/${video.slug}`),
-    thumbnailUrl: video.poster?.src ? [video.poster.src] : undefined,
+    // Google requires an absolute thumbnail URL; posters are stored as
+    // site-relative paths.
+    thumbnailUrl: video.poster?.src ? [absolute(video.poster.src)] : undefined,
     uploadDate: video.date,
     duration: video.durationSeconds
       ? isoDuration(video.durationSeconds)
