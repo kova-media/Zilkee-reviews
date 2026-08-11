@@ -84,21 +84,8 @@ export default function ContactPage() {
                   </div>
                 </div>
 
-                <div className="flex gap-3">
-                  <Clock
-                    aria-hidden="true"
-                    className="mt-0.5 size-[1.125rem] shrink-0 text-muted"
-                  />
-                  <div>
-                    <dt className="text-sm font-semibold text-ink">
-                      {details.responseTime.label}
-                    </dt>
-                    <dd className="mt-1 text-body">
-                      {details.responseTime.value}
-                    </dd>
-                  </div>
-                </div>
-
+                {/* The two ways to reach support sit together, ahead of
+                    the reply time that applies to both. */}
                 <div className="flex gap-3">
                   <Phone
                     aria-hidden="true"
@@ -115,6 +102,21 @@ export default function ContactPage() {
                       >
                         {details.phone.value}
                       </a>
+                    </dd>
+                  </div>
+                </div>
+
+                <div className="flex gap-3">
+                  <Clock
+                    aria-hidden="true"
+                    className="mt-0.5 size-[1.125rem] shrink-0 text-muted"
+                  />
+                  <div>
+                    <dt className="text-sm font-semibold text-ink">
+                      {details.responseTime.label}
+                    </dt>
+                    <dd className="mt-1 text-body">
+                      {details.responseTime.value}
                     </dd>
                   </div>
                 </div>
