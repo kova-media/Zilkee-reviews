@@ -20,12 +20,12 @@ export const company: CompanyContent = {
     streetAddress: null,
   },
 
-  storeUrl: "https://www.zilkee.com",
+  storeUrl: "https://www.zilkee.com/products/zilkee-recover-deleted-files",
   storeLabel: "zilkee.com",
 
   reviewPlatform: {
     name: "Zilkee storefront",
-    url: "https://www.zilkee.com",
+    url: "https://www.zilkee.com/products/zilkee-recover-deleted-files",
   },
 
   ownership: {
