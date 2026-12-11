@@ -131,14 +131,18 @@ async function scrapeProduct(browser, product) {
       throw new Error(`Storefront returned ${response?.status() ?? "no response"} for ${product.url}`);
     }
     await probe.waitForSelector(".jdgm-rev-widg", { timeout: 45000 });
-    await probe.waitForSelector(".jdgm-rev", { timeout: 45000 });
     totalCount = Number(await probe.locator(".jdgm-rev-widg").getAttribute("data-number-of-reviews"));
-    ratingCounts = await probe.locator(".jdgm-histogram__row").evaluateAll((rows) =>
-      rows.map((row) => ({
-        rating: Number(row.getAttribute("data-rating")),
-        count: Number(row.getAttribute("data-frequency")),
-      })).filter((row) => row.rating >= 1 && row.rating <= 5),
-    );
+    if (totalCount > 0) {
+      await probe.waitForSelector(".jdgm-rev", { timeout: 45000 });
+      ratingCounts = await probe.locator(".jdgm-histogram__row").evaluateAll((rows) =>
+        rows.map((row) => ({
+          rating: Number(row.getAttribute("data-rating")),
+          count: Number(row.getAttribute("data-frequency")),
+        })).filter((row) => row.rating >= 1 && row.rating <= 5),
+      );
+    } else {
+      ratingCounts = [];
+    }
   } finally {
     await probe.close();
   }
