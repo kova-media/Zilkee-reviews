@@ -38,7 +38,7 @@ async function scrapeProduct(browser, product) {
   if (!product.url) return { product, reviews: [], skipped: true };
   const page = await browser.newPage();
   try {
-    const response = await page.goto(product.url, { waitUntil: "domcontentloaded", timeout: 90000 });
+    const response = await page.goto(product.url, { waitUntil: "networkidle", timeout: 90000 });
     if (!response || response.status() >= 400) {
       throw new Error(`Storefront returned ${response?.status() ?? "no response"} for ${product.url}`);
     }
