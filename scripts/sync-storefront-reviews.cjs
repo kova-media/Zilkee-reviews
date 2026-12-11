@@ -88,7 +88,7 @@ async function scrapeRating(browser, product, rating, expectedCount) {
       const visible = await readVisibleReviews(page);
       for (const review of visible) {
         if (!review.id || !review.author || review.rating !== rating || !review.date) {
-          throw new Error(`Incomplete ${rating}-star review on ${product.url} page ${pageNumber}`);
+          throw new Error(`Incomplete ${rating}-star review on ${product.url} page ${pageNumber}: ${JSON.stringify(review)}`);
         }
         collected.set(review.id, review);
       }
