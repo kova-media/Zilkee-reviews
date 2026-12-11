@@ -57,6 +57,15 @@ async function scrapeRating(browser, product, rating, expectedCount) {
     const filter = page.locator(`.jdgm-histogram__row[data-rating="${rating}"] .jdgm-histogram__star`);
     if (!(await filter.count())) throw new Error(`Missing ${rating}-star filter on ${product.url}`);
     await filter.evaluate((element) => element.click());
+    await page.waitForFunction(
+      ({ rating, count }) => {
+        const cards = [...document.querySelectorAll(".jdgm-rev")];
+        return cards.length === Math.min(5, count) &&
+          cards.every((card) => Number(card.querySelector(".jdgm-rev__rating")?.getAttribute("data-score")) === rating);
+      },
+      { rating, count: expectedCount },
+      { timeout: 30000 },
+    );
 
     const collected = new Map();
     const pageSize = expectedCount > 20 ? 20 : 5;
