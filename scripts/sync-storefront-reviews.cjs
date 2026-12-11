@@ -67,7 +67,7 @@ async function scrapeProduct(browser, product) {
       if (collected.size >= expectedCount) break;
 
       const next = page.locator(".jdgm-paginate__next-page");
-      if (!(await next.count()) || !(await next.isVisible().catch(() => false))) break;
+      if (!(await next.count())) break;
       const oldFirstId = await firstId();
       const targetPage = Number(await next.getAttribute("data-page"));
       console.log(`${product.shortName}: loading page ${targetPage}`);
