@@ -27,6 +27,7 @@ export const reviewCardCopy = {
   videoBadge: "Video",
   verifiedBadge: "Verified purchase",
   platformLabels: {
+    judgeme: company.reviewPlatform.name,
     direct: company.reviewPlatform.name,
   },
   openLabel: "Read the full review from {author}",
