@@ -65,7 +65,7 @@ async function scrapeRating(browser, product, rating, expectedCount) {
     // The storefront limits the unfiltered archive to 1,000 cards. Filtering
     // by rating uses the visible histogram controls, allowing the complete
     // published set to be traversed without bypassing the storefront UI.
-    await page.waitForSelector(".jdgm-paginate", { timeout: 30000 });
+    if (expectedCount > 5) await page.waitForSelector(".jdgm-paginate", { timeout: 30000 });
     if (pageSize === 20) {
       await page.locator(".jdgm-paginate").evaluate((element) => { element.dataset.perPage = "20"; });
       const firstId = await page.locator(".jdgm-rev").first().getAttribute("data-review-id");
