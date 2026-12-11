@@ -59,7 +59,7 @@ async function scrapeProduct(browser, product) {
     for (let pageNumber = 1; pageNumber <= pageLimit; pageNumber += 1) {
       const visible = await readVisibleReviews(page);
       for (const review of visible) {
-        if (!review.id || !review.author || !review.rating || !review.date || !review.body) {
+        if (!review.id || !review.author || !review.rating || !review.date || (!review.body && !review.title)) {
           throw new Error(`Incomplete visible review on ${product.url} page ${pageNumber}`);
         }
         collected.set(review.id, review);
@@ -69,12 +69,18 @@ async function scrapeProduct(browser, product) {
       const next = page.locator(".jdgm-paginate__next-page");
       if (!(await next.count()) || !(await next.isVisible().catch(() => false))) break;
       const oldFirstId = await firstId();
+      const targetPage = Number(await next.getAttribute("data-page"));
+      console.log(`${product.shortName}: loading page ${targetPage}`);
       await next.evaluate((button) => button.click());
       await page.waitForFunction(
         (oldId) => document.querySelector(".jdgm-rev")?.getAttribute("data-review-id") !== oldId,
         oldFirstId,
-        { timeout: 45000 },
-      );
+        { timeout: 20000 },
+      ).catch(async () => {
+        await page.waitForTimeout(2500);
+        const currentId = await firstId();
+        if (currentId === oldFirstId) throw new Error(`Pagination did not advance on ${product.url} after page ${pageNumber}`);
+      });
     }
 
     if (collected.size !== expectedCount) {
