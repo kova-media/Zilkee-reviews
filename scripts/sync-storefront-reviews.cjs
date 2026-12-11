@@ -80,7 +80,7 @@ async function scrapeRating(browser, product, rating, expectedCount) {
         page,
         '.jdgm-paginate__page:not(.jdgm-paginate__first-page):not(.jdgm-paginate__prev-page):not(.jdgm-paginate__next-page):not(.jdgm-paginate__last-page)[data-page="1"]',
         pageTwoFirstId,
-        Math.min(20, expectedCount),
+        Math.min(pageSize, expectedCount),
       );
     }
 
@@ -99,7 +99,7 @@ async function scrapeRating(browser, product, rating, expectedCount) {
       const oldFirstId = await page.locator(".jdgm-rev").first().getAttribute("data-review-id");
       const targetPage = Number(await next.getAttribute("data-page"));
       console.log(`${product.shortName} ${rating}★: loading page ${targetPage}`);
-      await clickAndWait(page, ".jdgm-paginate__next-page", oldFirstId, Math.min(20, expectedCount - (pageNumber * 20)) || 20);
+      await clickAndWait(page, ".jdgm-paginate__next-page", oldFirstId, Math.min(pageSize, expectedCount - (pageNumber * pageSize)));
     }
 
     if (collected.size !== expectedCount) {
