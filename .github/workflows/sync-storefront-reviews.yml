@@ -1,6 +1,11 @@
 name: Sync storefront reviews
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/sync-storefront-reviews.cjs"
+      - ".github/workflows/sync-storefront-reviews.yml"
   schedule:
     - cron: "17 7 * * *"
   workflow_dispatch:
@@ -29,7 +34,7 @@ jobs:
         run: npm ci
       - name: Install browser automation
         run: |
-          npm install --no-save playwright
+          npm install --no-save --package-lock=false playwright
           npx playwright install --with-deps chromium
       - name: Scrape reviews from public storefront pages
         run: node scripts/sync-storefront-reviews.cjs
