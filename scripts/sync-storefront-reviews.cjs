@@ -59,21 +59,21 @@ async function scrapeRating(browser, product, rating, expectedCount) {
     await filter.evaluate((element) => element.click());
 
     const collected = new Map();
-    const pageLimit = Math.ceil(expectedCount / 20) + 3;
+    const pageSize = expectedCount > 20 ? 20 : 5;
+    const pageLimit = Math.ceil(expectedCount / pageSize) + 3;
 
     // The storefront limits the unfiltered archive to 1,000 cards. Filtering
     // by rating uses the visible histogram controls, allowing the complete
     // published set to be traversed without bypassing the storefront UI.
     await page.waitForSelector(".jdgm-paginate", { timeout: 30000 });
-    await page.locator(".jdgm-paginate").evaluate((element) => { element.dataset.perPage = "20"; });
-
-    if (expectedCount > 5) {
+    if (pageSize === 20) {
+      await page.locator(".jdgm-paginate").evaluate((element) => { element.dataset.perPage = "20"; });
       const firstId = await page.locator(".jdgm-rev").first().getAttribute("data-review-id");
       await clickAndWait(
         page,
         '.jdgm-paginate__page:not(.jdgm-paginate__next-page):not(.jdgm-paginate__last-page)[data-page="2"]',
         firstId,
-        Math.min(20, expectedCount),
+        Math.min(pageSize, expectedCount),
       );
       const pageTwoFirstId = await page.locator(".jdgm-rev").first().getAttribute("data-review-id");
       await clickAndWait(
@@ -144,6 +144,7 @@ async function scrapeProduct(browser, product) {
 
   const sourceReviews = [];
   for (const row of ratingCounts.sort((a, b) => a.rating - b.rating)) {
+    console.log(`${product.shortName}: collecting ${row.count} ${row.rating}-star reviews`);
     sourceReviews.push(...await scrapeRating(browser, product, row.rating, row.count));
   }
   if (sourceReviews.length !== totalCount || new Set(sourceReviews.map((review) => review.id)).size !== totalCount) {
