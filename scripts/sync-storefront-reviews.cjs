@@ -73,7 +73,7 @@ async function scrapeRating(browser, product, rating, expectedCount) {
         page,
         '.jdgm-paginate__page:not(.jdgm-paginate__next-page):not(.jdgm-paginate__last-page)[data-page="2"]',
         firstId,
-        Math.min(pageSize, expectedCount),
+        Math.min(pageSize, expectedCount - pageSize),
       );
       const pageTwoFirstId = await page.locator(".jdgm-rev").first().getAttribute("data-review-id");
       await clickAndWait(
