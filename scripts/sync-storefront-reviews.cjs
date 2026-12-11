@@ -47,15 +47,15 @@ async function scrapeRating(browser, product, rating, expectedCount) {
   if (!expectedCount) return [];
   const page = await browser.newPage();
   try {
-    const response = await page.goto(product.url, { waitUntil: "networkidle", timeout: 90000 });
+    const response = await page.goto(product.storefrontUrl, { waitUntil: "networkidle", timeout: 90000 });
     if (!response || response.status() >= 400) {
-      throw new Error(`Storefront returned ${response?.status() ?? "no response"} for ${product.url}`);
+      throw new Error(`Storefront returned ${response?.status() ?? "no response"} for ${product.storefrontUrl}`);
     }
     await page.waitForSelector(".jdgm-rev-widg", { timeout: 45000 });
     await page.waitForSelector(".jdgm-rev", { timeout: 45000 });
 
     const filter = page.locator(`.jdgm-histogram__row[data-rating="${rating}"] .jdgm-histogram__star`);
-    if (!(await filter.count())) throw new Error(`Missing ${rating}-star filter on ${product.url}`);
+    if (!(await filter.count())) throw new Error(`Missing ${rating}-star filter on ${product.storefrontUrl}`);
     await filter.evaluate((element) => element.click());
     await page.waitForFunction(
       ({ rating, count }) => {
@@ -97,7 +97,7 @@ async function scrapeRating(browser, product, rating, expectedCount) {
       const visible = await readVisibleReviews(page);
       for (const review of visible) {
         if (!review.id || !review.author || review.rating !== rating || !review.date) {
-          throw new Error(`Incomplete ${rating}-star review on ${product.url} page ${pageNumber}: ${JSON.stringify(review)}`);
+          throw new Error(`Incomplete ${rating}-star review on ${product.storefrontUrl} page ${pageNumber}: ${JSON.stringify(review)}`);
         }
         collected.set(review.id, review);
       }
@@ -121,14 +121,14 @@ async function scrapeRating(browser, product, rating, expectedCount) {
 }
 
 async function scrapeProduct(browser, product) {
-  if (!product.url) return { product, reviews: [], skipped: true };
+  if (!product.storefrontUrl) return { product, reviews: [], skipped: true };
   const probe = await browser.newPage();
   let totalCount;
   let ratingCounts;
   try {
-    const response = await probe.goto(product.url, { waitUntil: "networkidle", timeout: 90000 });
+    const response = await probe.goto(product.storefrontUrl, { waitUntil: "networkidle", timeout: 90000 });
     if (!response || response.status() >= 400) {
-      throw new Error(`Storefront returned ${response?.status() ?? "no response"} for ${product.url}`);
+      throw new Error(`Storefront returned ${response?.status() ?? "no response"} for ${product.storefrontUrl}`);
     }
     await probe.waitForSelector(".jdgm-rev-widg", { timeout: 45000 });
     totalCount = Number(await probe.locator(".jdgm-rev-widg").getAttribute("data-number-of-reviews"));
@@ -148,7 +148,7 @@ async function scrapeProduct(browser, product) {
   }
 
   if (!Number.isInteger(totalCount) || totalCount < 0) {
-    throw new Error(`Missing published review total for ${product.url}`);
+    throw new Error(`Missing published review total for ${product.storefrontUrl}`);
   }
   const histogramTotal = ratingCounts.reduce((sum, row) => sum + row.count, 0);
   if (histogramTotal !== totalCount) {
