@@ -168,8 +168,10 @@ export interface Product {
   shortName: string;
   /** Number of reviews in the archive, derived at import time. */
   reviewCount: number;
-  /** Storefront URL, where the product is still listed. */
+  /** Canonical destination used for every outbound Zilkee product link. */
   url?: string;
+  /** Original product page used only by the public storefront review sync. */
+  storefrontUrl?: string;
   /** Retired names, kept only so search still matches older reviews. */
   retiredNames?: string[];
   description?: string;
