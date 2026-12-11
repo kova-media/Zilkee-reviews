@@ -54,7 +54,21 @@ async function scrapeProduct(browser, product) {
 
     const collected = new Map();
     const firstId = async () => page.locator(".jdgm-rev").first().getAttribute("data-review-id");
-    const pageLimit = Math.ceil(expectedCount / 5) + 3;
+    const pageLimit = Math.ceil(expectedCount / 20) + 3;
+
+    // The storefront initially renders five cards and caps its page links
+    // at 200. Increase the visible widget page size to 20, then navigate
+    // through its own controls so every published review remains reachable.
+    if (expectedCount > 5) {
+      await page.locator(".jdgm-paginate").evaluate((element) => { element.dataset.perPage = "20"; });
+      const pageTwo = page.locator(".jdgm-paginate__page:not(.jdgm-paginate__next-page):not(.jdgm-paginate__last-page)[data-page="2"]");
+      await pageTwo.evaluate((button) => button.click());
+      await page.waitForFunction((count) => document.querySelectorAll(".jdgm-rev").length === Math.min(20, count), expectedCount, { timeout: 30000 });
+      const pageTwoFirstId = await firstId();
+      const pageOne = page.locator(".jdgm-paginate__page:not(.jdgm-paginate__first-page):not(.jdgm-paginate__prev-page):not(.jdgm-paginate__next-page):not(.jdgm-paginate__last-page)[data-page="1"]");
+      await pageOne.evaluate((button) => button.click());
+      await page.waitForFunction((oldId) => document.querySelector(".jdgm-rev")?.getAttribute("data-review-id") !== oldId, pageTwoFirstId, { timeout: 30000 });
+    }
 
     for (let pageNumber = 1; pageNumber <= pageLimit; pageNumber += 1) {
       const visible = await readVisibleReviews(page);
