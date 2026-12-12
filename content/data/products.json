@@ -3,7 +3,7 @@
     "id": "zilkee-lost-file-recovery-pro",
     "name": "Zilkee Lost File Recovery Pro",
     "shortName": "Lost File Recovery Pro",
-    "reviewCount": 1100,
+    "reviewCount": 0,
     "retiredNames": [
       "Zilkee Ultra Recovery Converter",
       "Zilkee Hard Drive Converter"
@@ -14,7 +14,7 @@
     "id": "zilkee-external-cd-dvd-reader-writer",
     "name": "Zilkee External CD/DVD Reader & Writer",
     "shortName": "External CD/DVD Reader & Writer",
-    "reviewCount": 74,
+    "reviewCount": 75,
     "url": "https://www.zilkee.com/products/zilkee-recover-deleted-files",
     "storefrontUrl": "https://www.zilkee.com/products/zilkee-slim-external-cd-dvd-drive-reader"
   },
@@ -22,7 +22,7 @@
     "id": "zilkee-universal-device-usbc-adapter",
     "name": "Zilkee Universal Device USBC Adapter",
     "shortName": "Universal Device USBC Adapter",
-    "reviewCount": 60,
+    "reviewCount": 57,
     "retiredNames": [
       "Zilkee Adaptador Universal de Dispositivos USBC"
     ],
@@ -65,7 +65,7 @@
     "id": "zilkee-pc-to-pc-usb-dual-link",
     "name": "Zilkee PC to PC USB Dual Link",
     "shortName": "PC to PC USB Dual Link",
-    "reviewCount": 24,
+    "reviewCount": 21,
     "url": "https://www.zilkee.com/products/zilkee-recover-deleted-files",
     "storefrontUrl": "https://www.zilkee.com/products/pc-to-pc-usb-dual-link-transfer2"
   },
@@ -73,14 +73,14 @@
     "id": "harddriveoptimizer",
     "name": "HardDriveOptimizer",
     "shortName": "HardDriveOptimizer",
-    "reviewCount": 6,
+    "reviewCount": 0,
     "url": "https://www.zilkee.com/products/zilkee-recover-deleted-files"
   },
   {
     "id": "zilkee-phone-recovery-converter",
     "name": "Zilkee Phone Recovery Converter",
     "shortName": "Phone Recovery Converter",
-    "reviewCount": 5,
+    "reviewCount": 4,
     "url": "https://www.zilkee.com/products/zilkee-recover-deleted-files",
     "storefrontUrl": "https://www.zilkee.com/products/phone-recovery-converter"
   },
@@ -88,7 +88,7 @@
     "id": "zilkee-otg-type-c-to-usb-3-0",
     "name": "Zilkee OTG Type C to USB 3.0",
     "shortName": "OTG Type C to USB 3.0",
-    "reviewCount": 3,
+    "reviewCount": 0,
     "url": "https://www.zilkee.com/products/zilkee-recover-deleted-files",
     "storefrontUrl": "https://www.zilkee.com/products/zilkee-type-c-to-usb-3-0-otg"
   },
@@ -96,7 +96,7 @@
     "id": "zilkee-otg-pendrive",
     "name": "Zilkee OTG Pendrive",
     "shortName": "OTG Pendrive",
-    "reviewCount": 3,
+    "reviewCount": 4,
     "url": "https://www.zilkee.com/products/zilkee-recover-deleted-files",
     "storefrontUrl": "https://www.zilkee.com/products/otg-pendrive"
   },
@@ -128,7 +128,7 @@
     "id": "zilkee-portable-mini-ssd",
     "name": "Zilkee Portable Mini SSD",
     "shortName": "Portable Mini SSD",
-    "reviewCount": 1,
+    "reviewCount": 0,
     "url": "https://www.zilkee.com/products/zilkee-recover-deleted-files",
     "storefrontUrl": "https://www.zilkee.com/products/zilkee-ssd-external-hard-drive"
   },
